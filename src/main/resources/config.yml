@@ -1,0 +1,35 @@
+# WorldEdgeFog config
+#
+# IMPORTANT: min-x/max-x/min-z/max-z below should match (or sit just inside)
+# the rectangle you set with `chunky border add` / ChunkyBorder for the same
+# world, and that world should have wrapping enabled via:
+#   /chunky border wrap both
+#
+# fade-full-distance should be smaller than ChunkyBorder's own border margin
+# so the fog is fully thick right as the wrap teleport fires - that way the
+# player walks into mist and reappears, rather than getting stuck blind.
+
+worlds:
+  earth:
+    min-x: -18432
+    max-x: 18432
+    min-z: -9216
+    max-z: 9216
+    # Distance (blocks) from the edge at which fog starts to build up.
+    fade-start-distance: 250
+    # Distance (blocks) from the edge at which fog is at maximum.
+    fade-full-distance: 30
+    # Client view distance (chunks) once fog is at maximum. Lower = more of
+    # the terrain leaking past your pregenerated area gets hidden.
+    min-view-distance: 2
+
+settings:
+  # How often (ticks) to recheck player positions. 20 ticks = 1 second.
+  check-interval-ticks: 10
+  # Fog factor (0-1) at which the ambient Darkness effect kicks in.
+  darkness-threshold: 0.25
+  # Fog factor (0-1) at which Blindness also kicks in (right at the edge).
+  blindness-threshold: 0.85
+  # How long (ticks) each applied effect lasts before being refreshed.
+  # Should be a bit longer than check-interval-ticks so there's no flicker.
+  effect-duration-ticks: 30

@@ -1,0 +1,22 @@
+name: WorldEdgeFog
+version: '${project.version}'
+main: uk.globeworks.worldedgefog.WorldEdgeFog
+api-version: '1.21'
+author: dpembo
+description: >
+  Fades view distance and applies Darkness/Blindness as players approach a
+  configured world edge, intended to run alongside ChunkyBorder's wrap
+  teleport so the border reads as mist rather than a hard wall.
+
+commands:
+  worldedgefog:
+    aliases: [wef]
+    description: Manage WorldEdgeFog
+    usage: /<command> reload|debug
+    permission: worldedgefog.admin
+    permission-message: You don't have permission to do that.
+
+permissions:
+  worldedgefog.admin:
+    description: Manage WorldEdgeFog and view debug info
+    default: op
